@@ -1,0 +1,61 @@
+<div class="container">
+  <h2>Gestión de Pedidos y Ventas</h2>
+
+  <div class="tabs">
+    <button [class.active]="vistaActual === 'pedidos'" (click)="cambiarVista('pedidos')">Ver Pedidos</button>
+    <button [class.active]="vistaActual === 'ventas'" (click)="cambiarVista('ventas')">Historial de Ventas</button>
+  </div>
+
+  <div *ngIf="vistaActual === 'pedidos'" class="section">
+    <h3>Lista de Pedidos</h3>
+    <div *ngIf="listaPedidos.length === 0" class="no-data">No hay pedidos registrados.</div>
+    <div *ngFor="let pedido of listaPedidos" class="pedido-card">
+      <div class="pedido-header">
+        <span><strong>Pedido #{{ pedido.idPedido }}</strong></span>
+        <span>Usuario: {{ pedido.usuario.nombre }} ({{ pedido.usuario.correo }})</span>
+        <span *ngIf="pedido.ubicacion">Ubicación: {{ pedido.ubicacion }}</span>
+        <span>Fecha: {{ pedido.fecha | date:'short' }}</span>
+        <span>Total: ${{ pedido.total }}</span>
+      </div>
+      <div class="pedido-estado">
+        <label>Estado:</label>
+        <select [value]="pedido.estado" (change)="cambiarEstado(pedido, $any($event.target).value)">
+          <option value="pendiente">Pendiente</option>
+          <option value="procesando">Procesando</option>
+          <option value="enviado">Enviado</option>
+          <option value="entregado">Entregado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+      <div class="productos">
+        <h4>Productos:</h4>
+        <ul>
+          <li *ngFor="let prod of pedido.productos">
+            {{ prod.nombre }} - ${{ prod.precio }}
+            <img *ngIf="prod.imagenUrl" [src]="prod.imagenUrl" alt="Producto" class="producto-img">
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="vistaActual === 'ventas'" class="section">
+    <h3>Historial de Ventas (Entregados)</h3>
+    <div *ngIf="historialVentas.length === 0" class="no-data">No hay ventas entregadas.</div>
+    <div *ngFor="let venta of historialVentas" class="venta-card">
+      <div class="venta-header">
+        <span><strong>Venta #{{ venta.idPedido }}</strong></span>
+        <span>Usuario: {{ venta.usuario.nombre }}</span>
+        <span>Fecha: {{ venta.fecha | date:'short' }}</span>
+        <span>Total: ${{ venta.total }}</span>
+      </div>
+      <div class="productos">
+        <ul>
+          <li *ngFor="let prod of venta.productos">
+            {{ prod.nombre }} - ${{ prod.precio }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

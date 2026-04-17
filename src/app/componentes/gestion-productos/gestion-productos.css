@@ -1,0 +1,111 @@
+/* ==========================================================
+   1. DISEÑO DEL MODAL (NJ SYSTEMS DARK STYLE)
+   ========================================================== */
+::ng-deep .modal-content {
+    background-color: #121212 !important; /* Negro NJ Systems */
+    border: 2px solid #d4af37 !important; /* Borde dorado constante */
+    border-radius: 15px !important;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.2) !important;
+    color: white !important;
+}
+
+::ng-deep .modal-header {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3) !important;
+}
+
+/* ==========================================================
+   2. CAMPOS DE ENTRADA (INPUTS, SELECTS, TEXTAREA)
+   ========================================================== */
+.bg-dark-input, 
+.modal-content input, 
+.modal-content select, 
+.modal-content textarea {
+    background-color: #1a1a1a !important;
+    color: white !important;
+    border: 1px solid #333 !important;
+    border-radius: 8px !important;
+    padding: 10px !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Foco Dorado: Evita el azul/blanco de Bootstrap */
+.form-control:focus, 
+.form-select:focus,
+.modal-content input:focus, 
+.modal-content select:focus, 
+.modal-content textarea:focus {
+    background-color: #252525 !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4) !important;
+    color: white !important;
+    outline: none !important;
+}
+
+/* Estilo para las opciones del Select */
+select.form-select option {
+    background-color: #1a1a1a;
+    color: white;
+}
+
+/* ==========================================================
+   3. GRUPO DE PRECIO (SIGNO $)
+   ========================================================== */
+.input-group-text {
+    background-color: #252525 !important;
+    color: #d4af37 !important;
+    border: 1px solid #333 !important;
+    border-right: none !important;
+    border-radius: 8px 0 0 8px !important;
+}
+
+.input-group .form-control {
+    border-left: none !important;
+    border-radius: 0 8px 8px 0 !important;
+}
+
+/* Borde dorado que rodea todo el grupo al hacer clic */
+.input-group:focus-within {
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* ==========================================================
+   4. BOTONES DE ACCIÓN EN LA TABLA (NUEVA UX)
+   ========================================================== */
+.btn-sm {
+    font-size: 0.75rem !important;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border-radius: 6px !important;
+}
+
+.btn-sm i {
+    font-size: 0.9rem;
+}
+
+/* Mejorar visualización de los botones outline */
+.btn-outline-success:hover { background-color: #198754; color: white; }
+.btn-outline-warning:hover { background-color: #ffc107; color: black; }
+.btn-outline-danger:hover { background-color: #dc3545; color: white; }
+
+/* ==========================================================
+   5. CLASES GLOBALES Y UTILIDADES
+   ========================================================== */
+.gold-text {
+    color: #d4af37 !important;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, #d4af37, #b8962e) !important;
+    color: #000 !important;
+    border: none !important;
+    font-weight: bold !important;
+    text-transform: uppercase;
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4) !important;
+}

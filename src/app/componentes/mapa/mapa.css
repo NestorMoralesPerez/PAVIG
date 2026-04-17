@@ -1,0 +1,45 @@
+/* Estilos para el componente mapa */
+
+.btn-outline-gold-discreet {
+  border: 1px solid #f9bc44;
+  color: #f9bc44;
+  background: transparent;
+  font-size: 0.875rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.5px;
+}
+
+.btn-outline-gold-discreet:hover {
+  background-color: rgba(249, 188, 68, 0.1);
+  border-color: #f9bc44;
+  color: #f9bc44;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(249, 188, 68, 0.2);
+}
+
+.btn-outline-gold-discreet:active {
+  transform: translateY(0);
+}
+
+.btn-outline-gold-discreet:focus {
+  box-shadow: 0 0 0 0.2rem rgba(249, 188, 68, 0.25);
+  border-color: #f9bc44;
+}
+
+.contenedor {
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.resultado {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(249, 188, 68, 0.3) !important;
+}
+
+.gold-text {
+  color: #f9bc44 !important;
+}

@@ -1,0 +1,82 @@
+<div class="main-wrapper admin-dashboard p-5">
+  <section class="admin-hero p-5 rounded-4 mb-5 position-relative overflow-hidden">
+    <div class="hero-glow"></div>
+    <div class="row align-items-center">
+      <div class="col-md-7 text-white">
+        <p class="gold-text text-uppercase tracking-widest small mb-3">Panel Administrativo</p>
+        <h1 class="display-4 fw-bold mb-3">Dashboard Admin PAVIG</h1>
+        <p class="lead text-white-75 mb-4">
+          Controla el inventario, los usuarios y los pedidos desde un panel elegante y potente.
+          Todo en una sola vista para que tu tienda de productos para barba se mantenga optimizada.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-gold btn-lg" routerLink="/gestion-productos">Ver inventario</a>
+        </div>
+      </div>
+      <div class="col-md-5 text-center">
+        <div class="hero-card p-4 rounded-4 bg-dark border-gold">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge badge-soft-gold">Admin</span>
+            <span class="text-white small">Última actualización: ahora</span>
+          </div>
+          <div class="hero-stat">
+            <h2 class="display-5 gold-text mb-2">
+              <span *ngIf="cargandoCrecimiento">...</span>
+              <span *ngIf="!cargandoCrecimiento">{{ crecimientoSemanal }}%</span>
+            </h2>
+            <p class="text-secondary mb-0">Crecimiento semanal del negocio</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-grid row g-4 mb-5">
+    <div class="col-md-4">
+      <div class="admin-card p-4 rounded-4 bg-dark border-gold">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div>
+            <h3 class="h5 gold-text mb-1">Productos</h3>
+            <p class="text-white-50 mb-0">Total de unidades en inventario</p>
+          </div>
+          <i class="bi bi-box-seam-fill text-gold fs-2"></i>
+        </div>
+        <div class="stat-value text-white display-6">
+          <span *ngIf="cargandoInventario" class="spinner-border spinner-border-sm text-gold" role="status"></span>
+          <span *ngIf="!cargandoInventario">{{ totalInventario }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="admin-card p-4 rounded-4 bg-dark border-gold">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div>
+            <h3 class="h5 gold-text mb-1">Usuarios</h3>
+            <p class="text-white-50 mb-0">Ingresos recientes</p>
+          </div>
+          <i class="bi bi-people-fill text-gold fs-2"></i>
+        </div>
+        <div class="stat-value text-white display-6">
+          <span *ngIf="cargandoUsuarios" class="spinner-border spinner-border-sm text-gold" role="status"></span>
+          <span *ngIf="!cargandoUsuarios">{{ totalUsuarios }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="admin-card p-4 rounded-4 bg-dark border-gold">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div>
+            <h3 class="h5 gold-text mb-1">Pedidos</h3>
+            <p class="text-white-50 mb-0">Pendientes</p>
+          </div>
+          <i class="bi bi-receipt text-gold fs-2"></i>
+        </div>
+        <div class="stat-value text-white display-6">
+          <span *ngIf="cargandoPedidosPendientes" class="spinner-border spinner-border-sm text-gold" role="status"></span>
+          <span *ngIf="!cargandoPedidosPendientes">{{ totalPedidosPendientes }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

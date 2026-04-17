@@ -1,0 +1,138 @@
+<div *ngIf="mostrarFormulario" class="card shadow border-0 mb-4 animate__animated animate__fadeIn">
+  <div class="card-header bg-white p-3 border-bottom d-flex justify-content-between align-items-center">
+    <h5 class="mb-0 fw-bold" [ngClass]="editando ? 'text-warning' : 'text-primary'">
+      <i class="bi me-2" [ngClass]="editando ? 'bi-pencil-square' : 'bi-person-plus-fill'"></i>
+      {{ editando ? 'Editar Usuario: ' + nuevoUsuario.nombre : 'Registrar Nuevo Usuario - PAVIG' }}
+    </h5>
+    <button type="button" class="btn-close" (click)="mostrarFormulario = false"></button>
+  </div>
+
+  <div class="card-body p-4">
+    <form #usuarioForm="ngForm" (ngSubmit)="registrarDesdeGestion()" class="row g-3">
+      
+      <div class="col-md-4">
+        <label class="form-label small fw-bold">Nombre Completo</label>
+        <input type="text" class="form-control form-control-sm" [(ngModel)]="nuevoUsuario.nombre" name="nombre" required #nombre="ngModel" placeholder="Ej. Juan Pérez">
+        <div *ngIf="nombre.invalid && nombre.touched" class="text-danger small">El nombre es obligatorio.</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label small fw-bold" [ngClass]="{'text-muted': editando}">Nickname / Usuario</label>
+        <input type="text" 
+               class="form-control form-control-sm" 
+               [ngClass]="{'bg-secondary bg-opacity-10 text-muted': editando}"
+               [(ngModel)]="nuevoUsuario.usuario" 
+               name="usuario" 
+               required 
+               [disabled]="editando"
+               #usuario="ngModel" 
+               placeholder="Ej. jperez123">
+        <div *ngIf="usuario.invalid && usuario.touched && !editando" class="text-danger small">El nickname es obligatorio.</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label small fw-bold" [ngClass]="{'text-muted': editando}">Correo Electrónico</label>
+        <input type="email" 
+               class="form-control form-control-sm" 
+               [ngClass]="{'bg-secondary bg-opacity-10 text-muted': editando}"
+               [(ngModel)]="nuevoUsuario.correo" 
+               name="correo" 
+               required email 
+               [disabled]="editando"
+               #correo="ngModel" 
+               placeholder="correo@ejemplo.com">
+        <div *ngIf="correo.invalid && correo.touched && !editando" class="text-danger small">Ingresa un correo válido.</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label small fw-bold">Rol de Usuario</label>
+        <select class="form-select form-select-sm" [(ngModel)]="nuevoUsuario.rol" name="rol" required>
+          <option value="USUARIO">USUARIO</option>
+          <option value="ADMIN">ADMIN</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label small fw-bold" [ngClass]="{'text-muted': editando}">Contraseña</label>
+        <input type="password" 
+               class="form-control form-control-sm" 
+               [ngClass]="{'bg-secondary bg-opacity-10 text-muted': editando}"
+               [(ngModel)]="nuevoUsuario.contrasena" 
+               name="contrasena" 
+               #pass="ngModel"
+               [required]="!editando" 
+               [disabled]="editando"
+               minlength="6" 
+               placeholder="********">
+        
+        <div *ngIf="pass.invalid && pass.touched && !editando" class="text-danger" style="font-size: 0.7rem;">
+          <span *ngIf="pass.errors?.['required']">La contraseña es obligatoria.</span>
+          <span *ngIf="pass.errors?.['minlength']">Debe tener al menos 6 caracteres.</span>
+        </div>
+      </div>
+
+      <div class="col-md-12 text-end mt-3">
+        <button type="submit" 
+                [disabled]="!usuarioForm.valid"
+                class="btn btn-sm px-4 shadow rounded-pill fw-bold" 
+                [ngClass]="editando ? 'btn-warning text-dark' : 'btn-success text-white'">
+          <i class="bi bi-save me-1"></i>
+          {{ editando ? 'Guardar Cambios en BD' : 'Registrar en BD' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="container mt-5 pt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="gold-text font-headline">Panel de Usuarios</h2>
+    <button class="btn btn-gold px-4 shadow-sm" (click)="abrirModalCrear()">
+      <i class="bi bi-plus-circle me-2"></i> Nuevo Usuario
+    </button>
+  </div>
+
+  <div class="table-responsive glass-card p-4 border-gold-subtle">
+    <table class="table table-dark table-hover align-middle mb-0">
+      <thead>
+        <tr class="gold-text border-bottom border-secondary">
+          <th class="py-3 ps-4">Nombre Completo</th>
+          <th class="py-3">Nickname</th>
+          <th class="py-3">Correo</th>
+          <th class="py-3">Rol</th>
+          <th class="py-3 text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of listaUsuarios" class="animate__animated animate__fadeIn border-bottom border-dark">
+          <td class="ps-4">
+            <div class="fw-bold text-white">{{ u.nombre }}</div>
+          </td>
+          <td class="text-white">{{ u.usuario }}</td>
+          <td><small class="text-secondary">{{ u.correo }}</small></td>
+          <td>
+            <span class="badge rounded-pill" [ngClass]="u.rol === 'ADMIN' ? 'bg-danger' : 'bg-primary'">
+              {{ u.rol }}
+            </span>
+          </td>
+          <td class="text-center pe-3">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-sm btn-outline-warning d-flex align-items-center" (click)="editar(u)" title="Editar Información">
+                <i class="bi bi-pencil me-1"></i> Editar
+              </button>
+              <button class="btn btn-sm btn-outline-danger d-flex align-items-center" (click)="eliminar(u.id_usuario)" title="Eliminar Usuario">
+                <i class="bi bi-trash me-1"></i> Eliminar
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="listaUsuarios.length === 0">
+          <td colspan="5" class="text-center p-4 text-muted">
+            No se encontraron usuarios conectados a la base de datos.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

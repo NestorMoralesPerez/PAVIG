@@ -1,0 +1,9 @@
+<app-navbar *ngIf="mostrarNavbar"></app-navbar>
+
+<div class="d-flex">
+  <app-sidebar *ngIf="mostrarSidebar"></app-sidebar>
+
+  <main class="flex-grow-1">
+    <router-outlet></router-outlet>
+  </main>
+</div>

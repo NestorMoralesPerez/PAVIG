@@ -1,0 +1,47 @@
+/* You can add global styles to this file, and also import other style files */
+/* Fuentes exactas de la imagen */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;800&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-gold: #f9bc44;
+  --dark-bg: #131313;
+  --surface-low: #1c1b1b;
+  --text-gray: #e5e2e1;
+}
+
+body {
+  margin: 0;
+  background-color: var(--dark-bg);
+  color: var(--text-gray);
+  font-family: 'Manrope', sans-serif;
+}
+
+/* Efectos de la imagen original */
+.glass-nav {
+  background: rgba(19, 19, 19, 0.8);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(249, 188, 68, 0.1);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #c89116 0%, #f9bc44 100%);
+}
+
+.btn-gold {
+  background: var(--primary-gold);
+  color: #271900;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.font-headline {
+  font-family: 'Noto Serif', serif;
+}

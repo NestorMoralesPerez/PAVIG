@@ -1,0 +1,58 @@
+<nav class="navbar sticky-top glass-nav px-4">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <a class="navbar-brand font-headline gold-text fw-bold fs-3" 
+       [routerLink]="esAdmin ? '/principal-admin' : '/principal'" 
+       style="cursor: pointer;">PAVIG</a>
+    
+    <div class="d-none d-md-flex gap-4">
+      <a *ngIf="esAdmin"
+         class="nav-link text-white cursor-pointer px-2" 
+         routerLink="/principal-admin" 
+         routerLinkActive="active-gold"
+         [routerLinkActiveOptions]="{exact: true}">INICIO</a>
+
+      <a *ngIf="!esAdmin"
+         class="nav-link text-white cursor-pointer px-2" 
+         routerLink="/principal" 
+         routerLinkActive="active-gold"
+         [routerLinkActiveOptions]="{exact: true}">INICIO</a>
+
+      <a class="nav-link text-white cursor-pointer px-2" 
+         routerLink="/tienda" 
+         routerLinkActive="active-gold">TIENDA</a>
+
+      <a class="nav-link text-white cursor-pointer px-2" 
+         routerLink="/nosotros" 
+         routerLinkActive="active-gold">NOSOTROS</a>
+    </div>
+
+    <div class="d-flex gap-3 align-items-center">
+      <!-- Botón del Carrito con Contador -->
+      <a class="cart-icon-nav position-relative d-flex align-items-center justify-content-center" 
+         routerLink="/carrito"
+         [title]="'Carrito: ' + cantidadItems + ' item(s)'">
+        <span class="cart-icon-ring">
+          <img src="/carrito.png" alt="Carrito" class="cart-icon-img">
+        </span>
+        <span *ngIf="cantidadItems > 0" 
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill badge-cart-count">
+          {{ cantidadItems }}
+        </span>
+      </a>
+
+      <div *ngIf="!perfil" class="d-flex align-items-center gap-3">
+        <button class="btn btn-gold btn-sm px-4 py-2" routerLink="/login">INICIAR SESIÓN</button>
+      </div>
+      
+      <div *ngIf="perfil" class="d-flex align-items-center gap-3">
+        <button class="btn btn-perfil btn-sm px-3 py-2 d-flex align-items-center gap-2" 
+                routerLink="/editar-usuario" 
+                title="Editar mi perfil">
+          <i class="bi bi-person-circle"></i>
+          <span>{{ perfil.nombre }}</span>
+        </button>
+        <button class="btn btn-salir btn-sm" (click)="cerrarSesion()">SALIR</button>
+      </div>
+    </div>
+  </div>
+</nav>

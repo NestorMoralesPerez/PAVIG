@@ -1,0 +1,50 @@
+/* Contenedor flexible */
+.d-flex {
+    display: flex;
+}
+
+/* Sidebar Estilo NJ Systems */
+.sidebar-admin {
+    width: 240px;
+    background-color: #1a1a1a; /* Gris muy oscuro */
+    border-right: 1px solid #d4af37; /* Línea dorada sutil */
+    height: calc(100vh - 56px); /* Restamos la altura del Navbar superior */
+    position: sticky;
+    top: 56px;
+    z-index: 1000;
+}
+
+.sidebar-admin + main {
+    margin-left: 240px;
+}
+
+
+.gold-text {
+    color: #d4af37;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    color: #ffffff;
+    padding: 12px 15px;
+    border-radius: 6px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    background-color: rgba(212, 175, 55, 0.1);
+    color: #d4af37;
+}
+
+/* 🚩 Clase que se aplica sola al usar routerLinkActive */
+.active-link {
+    background-color: #d4af37 !important;
+    color: black !important;
+    font-weight: bold;
+}
+
+.bg-nj-dark {
+    background-color: #121212;
+}

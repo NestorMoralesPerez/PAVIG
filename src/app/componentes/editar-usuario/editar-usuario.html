@@ -1,0 +1,120 @@
+<div class="container-fluid min-vh-100 bg-gradient-custom py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-xl-6">
+        <!-- Header con icono -->
+        <div class="text-center mb-5">
+          <div class="icon-container mx-auto mb-3">
+            <i class="bi bi-person-circle display-4 gold-text"></i>
+          </div>
+          <h1 class="display-5 fw-bold text-white mb-2">Editar Perfil</h1>
+          <p class="text-secondary lead">Actualiza tu información personal</p>
+        </div>
+
+        <!-- Formulario principal -->
+        <div class="card bg-dark-custom border-gold shadow-lg">
+          <div class="card-body p-4 p-md-5">
+            <form (ngSubmit)="actualizar()" #form="ngForm">
+              <!-- Campo Nombre -->
+              <div class="mb-4">
+                <label for="nombre" class="form-label fw-semibold text-gold mb-2">
+                  <i class="bi bi-person me-2"></i>Nombre Completo
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-black border-secondary text-gold">
+                    <i class="bi bi-person-fill"></i>
+                  </span>
+                  <input type="text" class="form-control bg-black text-white border-secondary form-control-lg"
+                         id="nombre" [(ngModel)]="usuario.nombre" name="nombre" required
+                         placeholder="Ingresa tu nombre completo">
+                </div>
+              </div>
+
+              <!-- Campo Usuario -->
+              <div class="mb-4">
+                <label for="usuario" class="form-label fw-semibold text-gold mb-2">
+                  <i class="bi bi-at me-2"></i>Nombre de Usuario
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-black border-secondary text-gold">
+                    <i class="bi bi-at"></i>
+                  </span>
+                  <input type="text" class="form-control bg-black text-white border-secondary form-control-lg"
+                         id="usuario" [(ngModel)]="usuario.usuario" name="usuario" required
+                         placeholder="Ingresa tu nombre de usuario">
+                </div>
+              </div>
+
+              <!-- Campo Correo (solo lectura) -->
+              <div class="mb-4">
+                <label for="correo" class="form-label fw-semibold text-gold mb-2">
+                  <i class="bi bi-envelope me-2"></i>Correo Electrónico
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-black border-secondary text-gold">
+                    <i class="bi bi-envelope-fill"></i>
+                  </span>
+                  <input type="email" class="form-control bg-black text-white border-secondary form-control-lg"
+                         id="correo" [(ngModel)]="usuario.correo" name="correo" readonly>
+                </div>
+                <small class="text-muted">El correo no se puede modificar</small>
+              </div>
+
+              <!-- Mensaje de error general -->
+              <div *ngIf="errorMensaje" class="alert alert-danger bg-danger-subtle text-danger border-0 rounded-3 mb-4">
+                <i class="bi bi-exclamation-triangle me-2"></i>{{ errorMensaje }}
+              </div>
+
+              <!-- Botón de actualizar -->
+              <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-gold-gradient btn-lg py-3 fw-bold text-uppercase"
+                        [disabled]="!form.valid || cargando">
+                  <span *ngIf="cargando" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                  {{ cargando ? 'Actualizando...' : 'Actualizar Perfil' }}
+                  <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Mensaje de éxito -->
+        <div *ngIf="mostrarModalExito" class="modal d-block" tabindex="-1"
+             style="background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px);">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark-custom border-gold shadow-lg">
+              <div class="modal-header border-secondary">
+                <h5 class="modal-title gold-text">
+                  <i class="bi bi-check-circle me-2"></i>¡Perfil Actualizado!
+                </h5>
+              </div>
+              <div class="modal-body text-center py-4">
+                <div class="success-icon mb-3">
+                  <i class="bi bi-check-circle-fill text-success display-1"></i>
+                </div>
+                <p class="text-white mb-0">Tu información ha sido actualizada correctamente.</p>
+              </div>
+              <div class="modal-footer border-secondary">
+                <button type="button" class="btn btn-gold-gradient px-4" (click)="aceptarYRecargar()">
+                  <i class="bi bi-check me-2"></i>Aceptar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna del mapa -->
+      <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="card bg-dark-custom border-gold shadow-lg h-100">
+          <div class="card-body p-4">
+            <h5 class="gold-text mb-3 text-center">
+              <i class="bi bi-geo-alt me-2"></i>Tu Ubicación
+            </h5>
+            <app-mapa></app-mapa>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

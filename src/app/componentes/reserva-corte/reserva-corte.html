@@ -1,0 +1,68 @@
+<div class="reservation-page bg-dark-custom py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card reservation-card p-4">
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+              <p class="text-gold small text-uppercase mb-2">Reserva tu corte</p>
+              <h2 class="fw-bold text-white">Agenda tu experiencia en PAVIG</h2>
+              <p class="text-secondary small mb-0">Selecciona tu servicio, fecha y hora para reservar tu corte con estilo.</p>
+            </div>
+            <a routerLink="/principal" class="btn btn-outline-secondary btn-sm">← Volver</a>
+          </div>
+
+          <form *ngIf="!reservaExitosa" (ngSubmit)="reservar()" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label text-white">Nombre completo</label>
+              <input type="text" class="form-control" [(ngModel)]="nombre" name="nombre" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white">Teléfono</label>
+              <input type="tel" class="form-control" [(ngModel)]="telefono" name="telefono" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white">Correo electrónico</label>
+              <input type="email" class="form-control" [(ngModel)]="email" name="email" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-white">Fecha</label>
+              <input type="date" class="form-control" [(ngModel)]="fecha" name="fecha" required />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-white">Hora</label>
+              <input type="time" class="form-control" [(ngModel)]="hora" name="hora" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label text-white">Servicio</label>
+              <select class="form-select" [(ngModel)]="servicio" name="servicio">
+                <option *ngFor="let opcion of serviciosDisponibles" [value]="opcion">{{ opcion }}</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label text-white">Comentarios adicionales</label>
+              <textarea class="form-control" [(ngModel)]="comentarios" name="comentarios" rows="4" placeholder="Ej: quiero un diseño con volumen..."></textarea>
+            </div>
+            <div class="col-12 text-end">
+              <button type="submit" class="btn btn-gold px-5 py-2" [disabled]="procesandoReserva">
+                <span *ngIf="!procesandoReserva">Reservar Corte</span>
+                <span *ngIf="procesandoReserva">
+                  <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  Guardando...
+                </span>
+              </button>
+            </div>
+          </form>
+
+          <div *ngIf="reservaExitosa" class="reservation-success p-4 mt-4 text-center">
+            <i class="bi bi-check-circle-fill fs-1 text-gold"></i>
+            <h3 class="text-white mt-3">¡Reserva confirmada!</h3>
+            <p class="text-secondary">{{ mensajeExito }}</p>
+            <p class="text-secondary">Te esperamos el {{ fecha }} a las {{ hora }} para tu servicio de {{ servicio }}.</p>
+            <button class="btn btn-outline-gold mt-3" (click)="limpiar()">Hacer otra reserva</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

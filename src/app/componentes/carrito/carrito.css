@@ -1,0 +1,195 @@
+/* Variables de Color */
+:root {
+  --gold-color: #d4af37;
+  --bg-dark: #1a1a1a;
+  --text-white: #ffffff;
+  --text-muted: #888888;
+  --warning-red: #dc3545;
+  --success-green: #28a745;
+}
+
+.container-fluid {
+  background: linear-gradient(135deg, var(--bg-dark) 0%, #2a2a2a 100%);
+  min-height: calc(100vh - 80px);
+  padding-top: 2rem;
+}
+
+/* Header */
+h1 {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+.gold-text {
+  color: var(--gold-color);
+}
+
+/* Cards */
+.card {
+  background: #2a2a2a;
+  color: var(--text-white);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(212, 175, 55, 0.2) !important;
+}
+
+/* Imagen del Producto */
+img {
+  transition: transform 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+/* Botones */
+.btn-gold {
+  background-color: var(--gold-color);
+  color: #000;
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  background-color: #e8c547;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+}
+
+.btn-gold:disabled {
+  background-color: #888;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-outline-secondary {
+  color: var(--text-white);
+  border-color: #555;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #555;
+  color: var(--text-white);
+}
+
+.btn-outline-danger {
+  color: var(--warning-red);
+  border-color: var(--warning-red);
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--warning-red);
+  color: var(--text-white);
+}
+
+/* Input Group */
+.input-group-sm .form-control {
+  background-color: #1a1a1a;
+  color: var(--text-white);
+  border-color: #555;
+}
+
+.input-group-sm .form-control:focus {
+  background-color: #1a1a1a;
+  color: var(--text-white);
+  border-color: var(--gold-color);
+  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+}
+
+/* Alertas */
+.alert {
+  background-color: #2a2a2a;
+  border-color: #444;
+  color: var(--text-white);
+}
+
+.alert-info {
+  background-color: rgba(23, 162, 184, 0.15) !important;
+  border-color: var(--gold-color) !important;
+}
+
+/* Resumen de Pago */
+.sticky-top {
+  top: 100px;
+}
+
+.bg-dark {
+  background-color: #1a1a1a !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .col-sm-3,
+  .col-sm-4,
+  .col-sm-2 {
+    margin-bottom: 1rem;
+  }
+
+  .text-end {
+    text-align: left !important;
+  }
+
+  .sticky-top {
+    position: static;
+    margin-top: 2rem;
+  }
+
+  .card-body p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Spinner */
+.spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 0.15em;
+}
+
+/* Text Colors */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.text-white {
+  color: var(--text-white) !important;
+}
+
+.text-gold {
+  color: var(--gold-color) !important;
+}
+
+.text-success {
+  color: var(--success-green) !important;
+}
+
+/* Bordes */
+.border-bottom {
+  border-bottom: 1px solid #444 !important;
+}
+
+.border,
+.border-0 {
+  border-color: #444 !important;
+}

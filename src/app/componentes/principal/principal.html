@@ -1,0 +1,110 @@
+<div class="main-wrapper bg-dark-custom">
+
+  <header class="hero-section position-relative">
+    <!-- Imagen dinámica -->
+    <img [src]="imagenes[imagenActual]" class="d-block w-100 h-100 object-fit-cover" [alt]="'Imagen ' + (imagenActual + 1)">
+
+    <!-- Controles de navegación -->
+    <button class="carousel-control-prev" type="button" (click)="anteriorImagen()">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" (click)="siguienteImagen()">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Siguiente</span>
+    </button>
+
+    <!-- Indicadores -->
+    <div class="carousel-indicators position-absolute bottom-0 mb-4">
+      <button *ngFor="let img of imagenes; let i = index"
+              type="button"
+              [class.active]="i === imagenActual"
+              (click)="irAImagen(i)"
+              [attr.aria-label]="'Imagen ' + (i + 1)">
+      </button>
+    </div>
+    
+    <!-- Overlay y contenido -->
+    <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+    <div class="container relative-z text-start position-absolute top-50 start-0 translate-middle-y" style="transform: translateY(-20%);">
+      <p class="gold-text tracking-widest text-uppercase mb-2 small fw-bold">Excelencia Establecida</p>
+      <h1 class="font-headline display-1 fw-bold text-white mb-4">
+        Precision,<br><span class="gold-text">Herencia</span>, Estilo
+      </h1>
+      <div class="d-flex gap-3 mt-4">
+        <button class="btn btn-outline-gold p-3 px-5 fw-bold" routerLink="/tienda">LÍNEA GREECO</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Separador visual -->
+  <section class="hero-separator py-4 bg-dark-custom">
+    <div class="container">
+      <div class="text-center">
+        <div class="separator-line mx-auto"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-dark-custom" style="padding-top: 4rem !important;">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <div class="position-relative">
+            <video class="img-fluid editorial-shadow" 
+                   autoplay muted loop playsinline controls
+                   style="width: 100%; height: auto; border-radius: 8px;"
+                   poster="/1.jpeg">
+              <source src="/video.mp4" type="video/mp4">
+              Tu navegador no soporta el elemento de video.
+            </video>
+            <div class="border-accent d-none d-md-block"></div>
+          </div>
+        </div>
+        <div class="col-md-6 ps-md-5">
+          <p class="gold-text text-uppercase tracking-widest small mb-3">Cuidado Premium</p>
+          <h2 class="font-headline text-white display-5 fw-bold mb-4">Productos Premium para el Cuidado de tu Barba</h2>
+          <p class="text-secondary leading-relaxed fw-light">
+            En PAVIG, somos especialistas en el cuidado premium de la barba. 
+            Ofrecemos una selección exclusiva de productos artesanales de alta calidad, 
+            desde aceites esenciales y bálsamos nutritivos hasta herramientas profesionales 
+            para el mantenimiento perfecto de tu barba.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="py-5 bg-dark-custom">
+    <div class="container py-5">
+      <div class="d-flex justify-content-between align-items-end mb-5">
+        <div>
+          <p class="gold-text text-uppercase tracking-widest small">El portafolio</p>
+          <h2 class="font-headline text-white display-4">La Galería</h2>
+        </div>
+        <a class="gold-text text-decoration-none small tracking-widest hover-gold cursor-pointer" routerLink="/tienda">VER TODAS LAS OBRAS →</a>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-md-4 mt-4">
+          <a routerLink="/tienda" class="d-block">
+            <img src="/1.jpeg" 
+                 class="img-fluid gallery-img" alt="Trabajo 1">
+          </a>
+        </div>
+        <div class="col-6 col-md-4">
+          <a routerLink="/tienda" class="d-block">
+            <img src="/2.jpeg" 
+                 class="img-fluid gallery-img" alt="Trabajo 2">
+          </a>
+        </div>
+        <div class="col-6 col-md-4 mt-4">
+          <a routerLink="/tienda" class="d-block">
+            <img src="/4.jpeg" 
+                 class="img-fluid gallery-img" alt="Trabajo 4">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

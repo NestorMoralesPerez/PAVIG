@@ -1,0 +1,47 @@
+<aside class="sidebar-admin">
+  <nav class="nav flex-column px-3 mt-4">
+    
+    <a class="nav-link mb-2" 
+       routerLink="/principal-admin" 
+       routerLinkActive="active-link">
+      <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+    </a>
+
+    <a class="nav-link mb-2" 
+       routerLink="/gestion-usuarios" 
+       routerLinkActive="active-link">
+      <i class="fas fa-users me-2"></i> Usuarios
+    </a>
+
+    <a class="nav-link mb-2" 
+       routerLink="/gestion-productos" 
+       routerLinkActive="active-link">
+      <i class="fas fa-box me-2"></i> Productos
+    </a>
+
+    <a class="nav-link mb-2" 
+       routerLink="/gestion-pedidos" 
+       routerLinkActive="active-link">
+      <i class="fas fa-shopping-cart me-2"></i> Pedidos
+    </a>
+
+    <a class="nav-link mb-2" 
+       routerLink="/gestion-proveedores" 
+       routerLinkActive="active-link">
+      <i class="fas fa-truck me-2"></i> Proveedores
+    </a>
+
+    <a class="nav-link mb-2" 
+       routerLink="/reportes" 
+       routerLinkActive="active-link">
+      <i class="fas fa-chart-bar me-2"></i> Reportes
+    </a>
+
+  </nav>
+
+  <div class="mt-auto p-3">
+    <button (click)="salir()" class="btn btn-outline-danger w-100 btn-sm">
+      <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
+    </button>
+  </div>
+</aside>

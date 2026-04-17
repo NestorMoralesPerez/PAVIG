@@ -1,0 +1,25 @@
+<div class="seguimiento-container">
+  <h2>Seguimiento de Pedidos</h2>
+  <div *ngIf="pedidos.length === 0" class="no-pedidos">
+    No tienes pedidos registrados.
+  </div>
+  <div *ngFor="let pedido of pedidos" class="pedido-card">
+    <div class="pedido-header">
+      <h3>Pedido #{{ pedido.idPedido }}</h3>
+      <span class="estado" [ngClass]="getEstadoClass(pedido.estado)">{{ pedido.estado }}</span>
+    </div>
+    <div class="pedido-detalles">
+      <p><strong>Fecha:</strong> {{ pedido.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p><strong>Total:</strong> ${{ pedido.total }}</p>
+      <p *ngIf="pedido.ubicacion"><strong>Ubicación:</strong> {{ pedido.ubicacion }}</p>
+    </div>
+    <div class="productos">
+      <h4>Productos:</h4>
+      <ul>
+        <li *ngFor="let producto of pedido.productos">
+          {{ producto.nombre }} - ${{ producto.precio }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

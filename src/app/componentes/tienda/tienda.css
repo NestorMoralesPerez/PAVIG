@@ -1,0 +1,142 @@
+/* 1. FONDO Y TIPOGRAFÍA */
+.bg-black { background-color: #0a0a0a !important; }
+.bg-noir-soft { background-color: #121212; }
+.font-headline { font-family: 'Playfair Display', serif; }
+
+/* 2. HERO SECTION */
+.hero-shop {
+    min-height: 60vh;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.7), #0a0a0a),
+                url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=2000');
+    background-size: cover;
+    background-position: center;
+}
+
+.gold-italic { font-style: italic; color: #d4af37; }
+.ls-3 { letter-spacing: 3px; }
+.ls-2 { letter-spacing: 2px; }
+
+/* 3. CATEGORÍAS DINÁMICAS */
+.category-item {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    color: #6c757d; /* Gris secundario */
+}
+
+.category-item:hover {
+    color: #ffffff;
+}
+
+.category-item.active {
+    color: #d4af37 !important;
+    border-bottom: 2px solid #d4af37;
+    font-weight: 600;
+}
+
+/* 4. TARJETAS DE PRODUCTO */
+.product-card-noir { transition: all 0.4s ease; }
+
+.img-wrapper {
+    aspect-ratio: 1 / 1.2;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.product-img-noir {
+    max-height: 90%;
+    transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.product-card-noir:hover .product-img-noir {
+    transform: scale(1.08);
+}
+
+/* 5. BOTONES */
+.btn-gold-action {
+    background-color: #d4af37 !important;
+    color: #000 !important;
+    border: none;
+    border-radius: 0;
+    transition: all 0.3s ease;
+}
+
+.btn-gold-action:hover {
+    background-color: #f1c40f !important;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.btn-outline-noir {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.btn-outline-noir:hover:not(:disabled) {
+    border-color: #d4af37;
+    color: #d4af37;
+}
+
+/* 6. BADGES Y EXTRAS */
+.badge-noir {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 0.6rem;
+    padding: 3px 8px;
+    background: rgba(0, 0, 0, 0.85);
+    color: #d4af37;
+    border: 1px solid #d4af37;
+}
+
+.gold-text { color: #d4af37 !important; }
+.hover-gold:hover { color: #d4af37 !important; }
+.x-small { font-size: 0.7rem; }
+
+/* 7. INDICADOR DE CARRITO */
+.cart-indicator {
+    animation: slideIn 0.4s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 50px;
+    height: 44px;
+}
+
+.cart-indicator i {
+    animation: bounce 0.6s ease-out 1;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.cart-indicator i {
+    animation: bounce 0.6s ease-out 1;
+}
+
+@keyframes bounce {
+    0% {
+        transform: scale(0.5);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}

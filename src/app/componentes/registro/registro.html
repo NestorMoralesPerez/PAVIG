@@ -1,0 +1,86 @@
+<section class="register-container vh-100 d-flex overflow-hidden">
+  
+  <div class="register-image d-none d-lg-flex align-items-start p-5 flex-grow-1">
+    <div class="text-content mt-5 z-1">
+      <p class="gold-text text-uppercase ls-3 small mb-2"></p>
+      <h1 class="display-3 fw-bold font-headline main-title">
+        PAVIG <br> 
+      </h1>
+      <div class="gold-line my-3"></div>
+      <p class="lead fw-light description-text">
+        Únete a un círculo exclusivo donde la herencia se encuentra con la artesanía moderna. Tu viaje hacia la excelencia refinada comienza aquí.
+      </p>
+    </div>
+    <div class="overlay-gradient"></div>
+  </div>
+
+  <div class="register-form-side bg-black d-flex align-items-center justify-content-center">
+    <div class="form-wrapper py-3 px-4">
+      
+      <div class="text-center mb-4">
+        <h4 class="brand-title gold-text ls-3 mb-1">PAVIG</h4>
+        <h2 class="font-serif text-white h4 mb-0">Crear Cuenta</h2>
+      </div>
+
+      <form #formRegistro="ngForm" class="register-form">
+        
+        <div *ngIf="errorMensaje" class="alert alert-danger py-2">
+          {{ errorMensaje }}
+        </div>
+
+        <div class="form-floating mb-3">
+          <input type="text" class="form-control" id="nombre" name="nombre" placeholder="NOMBRE COMPLETO" [(ngModel)]="usuario.nombre" required>
+          <label for="nombre">NOMBRE COMPLETO</label>
+        </div>
+
+        <div class="form-floating mb-3">
+          <input type="text" class="form-control" id="usuario" name="usuario" placeholder="NOMBRE DE USUARIO" [(ngModel)]="usuario.usuario" required>
+          <label for="usuario">NOMBRE DE USUARIO</label>
+        </div>
+
+        <div class="form-floating mb-3">
+          <input type="email" class="form-control" id="correo" name="correo" placeholder="CORREO ELECTRÓNICO" [(ngModel)]="usuario.correo" required email>
+          <label for="correo">CORREO ELECTRÓNICO</label>
+        </div>
+
+        <div class="form-floating mb-4">
+          <input type="password" class="form-control" id="contrasena" name="contrasena" placeholder="CONTRASEÑA" [(ngModel)]="usuario.contrasena" required minlength="6">
+          <label for="contrasena">CONTRASEÑA</label>
+        </div>
+
+        <button type="button" 
+                class="btn btn-pavig-enter w-100 py-3 mt-3 text-uppercase fw-bold ls-2" 
+                [disabled]="formRegistro.invalid || cargando"
+                (click)="registrar()">
+          <span *ngIf="cargando" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          {{ cargando ? 'CREANDO CUENTA...' : 'CREAR CUENTA' }}
+        </button>
+      </form>
+
+      <div class="text-center mt-4">
+        <p class="text-secondary small mb-0">
+          ¿Ya tienes una cuenta? 
+          <a routerLink="/login" class="gold-text fw-bold text-decoration-none ms-1 italic-hover">Iniciar Sesión</a>
+        </p>
+      </div>
+
+      <div class="modal-backdrop" *ngIf="mostrarModalExito">
+        <div class="modal-window">
+          <h4 class="modal-title">Cuenta creada</h4>
+          <p class="modal-message">{{ mensajeExito }}</p>
+          <button type="button" class="btn btn-pavig-enter w-100 mt-3" (click)="aceptarModal()">Aceptar</button>
+        </div>
+      </div>
+
+      <div class="modal-backdrop" *ngIf="mostrarModalError">
+        <div class="modal-window">
+          <h4 class="modal-title">Error</h4>
+          <p class="modal-message">{{ mensajeError }}</p>
+          <button type="button" class="btn btn-pavig-enter w-100 mt-3" (click)="aceptarModalError()">Aceptar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>

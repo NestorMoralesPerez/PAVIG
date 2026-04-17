@@ -1,0 +1,35 @@
+<div class="recuperar-container">
+  <div class="card p-4 shadow-lg">
+    <h2 class="mb-3 text-center">Recuperar Contraseña</h2>
+
+    <div *ngIf="mensaje" class="alert alert-success">{{ mensaje }}</div>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <div *ngIf="paso === 'solicitar'">
+      <p>Ingresa el correo asociado a tu cuenta. Te enviaremos un código para restablecer tu contraseña.</p>
+      <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <input type="email" class="form-control" [(ngModel)]="correo" placeholder="correo@ejemplo.com" />
+      </div>
+      <button class="btn btn-primary w-100" (click)="solicitarCodigo()">Enviar código</button>
+    </div>
+
+    <div *ngIf="paso === 'restablecer'">
+      <p>Ingresa el código que recibiste por correo y la nueva contraseña.</p>
+      <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <input type="email" class="form-control" [(ngModel)]="correo" disabled />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Código</label>
+        <input type="text" class="form-control" [(ngModel)]="codigo" placeholder="123456" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Nueva contraseña</label>
+        <input type="password" class="form-control" [(ngModel)]="nuevaContrasena" placeholder="Nueva contraseña" />
+      </div>
+      <button class="btn btn-success w-100 mb-2" (click)="restablecer()">Restablecer contraseña</button>
+      <button class="btn btn-link w-100" (click)="volverLogin()">Volver al inicio de sesión</button>
+    </div>
+  </div>
+</div>

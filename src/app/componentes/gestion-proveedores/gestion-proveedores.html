@@ -1,0 +1,74 @@
+<div class="container">
+  <h2>Gestión de Proveedores</h2>
+
+  <div class="actions">
+    <button class="btn btn-primary" (click)="nuevoProveedor()">+ Nuevo Proveedor</button>
+  </div>
+
+  <!-- Lista de Proveedores -->
+  <div class="proveedores-list" *ngIf="!mostrarFormulario">
+    <div *ngIf="listaProveedores.length === 0" class="no-data">
+      No hay proveedores registrados.
+    </div>
+    <div *ngFor="let proveedor of listaProveedores" class="proveedor-card">
+      <div class="proveedor-header">
+        <h3>{{ proveedor.nombre }}</h3>
+        <div class="actions">
+          <button class="btn btn-sm btn-warning" (click)="editarProveedor(proveedor)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="eliminarProveedor(proveedor.idProveedor!)">Eliminar</button>
+        </div>
+      </div>
+      <div class="proveedor-details">
+        <p *ngIf="proveedor.descripcion"><strong>Descripción:</strong> {{ proveedor.descripcion }}</p>
+        <p *ngIf="proveedor.contacto"><strong>Contacto:</strong> {{ proveedor.contacto }}</p>
+        <p *ngIf="proveedor.telefono"><strong>Teléfono:</strong> {{ proveedor.telefono }}</p>
+        <p *ngIf="proveedor.email"><strong>Email:</strong> {{ proveedor.email }}</p>
+        <p *ngIf="proveedor.direccion"><strong>Dirección:</strong> {{ proveedor.direccion }}</p>
+        <p *ngIf="proveedor.fechaRegistro"><strong>Fecha Registro:</strong> {{ proveedor.fechaRegistro | date:'short' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulario -->
+  <div class="form-container" *ngIf="mostrarFormulario && proveedorSeleccionado">
+    <h3>{{ esEdicion ? 'Editar' : 'Nuevo' }} Proveedor</h3>
+    <form (ngSubmit)="guardarProveedor()" #proveedorForm="ngForm">
+      <div class="form-group">
+        <label for="nombre">Nombre *</label>
+        <input type="text" id="nombre" [(ngModel)]="proveedorSeleccionado.nombre" name="nombre" required>
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" [(ngModel)]="proveedorSeleccionado.descripcion" name="descripcion" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="contacto">Contacto</label>
+        <input type="text" id="contacto" [(ngModel)]="proveedorSeleccionado.contacto" name="contacto">
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" [(ngModel)]="proveedorSeleccionado.telefono" name="telefono">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" [(ngModel)]="proveedorSeleccionado.email" name="email">
+      </div>
+
+      <div class="form-group">
+        <label for="direccion">Dirección</label>
+        <textarea id="direccion" [(ngModel)]="proveedorSeleccionado.direccion" name="direccion" rows="2"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success" [disabled]="!proveedorForm.valid">
+          {{ esEdicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

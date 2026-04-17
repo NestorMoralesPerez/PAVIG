@@ -1,0 +1,161 @@
+/* 1. Fondo con efecto Cristal (Glassmorphism) */
+.glass-nav {
+  background: rgba(17, 17, 17, 0.9) !important; /* Negro profundo traslúcido */
+  backdrop-filter: blur(10px); /* Desenfoque del fondo */
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3); /* Línea dorada sutil */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 2. El texto dorado para el Logo */
+.gold-text {
+  color: #D4AF37 !important; /* Dorado oficial */
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  transition: all 0.3s ease;
+}
+
+.gold-text:hover {
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+}
+
+/* 3. Enlaces del menú */
+.nav-link {
+  font-family: 'Inter', sans-serif; /* O la que uses en el proyecto */
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #D4AF37 !important;
+}
+
+/* 4. Estado Activo (La línea debajo de INICIO o TIENDA) */
+.active-gold {
+  color: #D4AF37 !important;
+  position: relative;
+}
+
+.active-gold::after {
+  content: '';
+  position: absolute;
+  width: 70%;
+  height: 2px;
+  background: #D4AF37;
+  bottom: 0;
+  left: 15%;
+  box-shadow: 0 0 8px #D4AF37;
+}
+
+/* 5. El Botón RESERVA AHORA */
+.btn-gold {
+  background: #D4AF37 !important;
+  color: #000 !important;
+  border: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.cart-icon-nav {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #d4af37 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.22);
+  text-decoration: none;
+}
+
+.cart-icon-nav:hover {
+  background: #f1c40f !important;
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.30);
+}
+
+.cart-icon-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.badge-cart-count {
+  background-color: #000 !important;
+  color: #d4af37 !important;
+  font-weight: 700;
+  min-width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  border-radius: 12px;
+  border: 1px solid #d4af37;
+}
+
+.btn-gold:hover {
+  background: #f1c40f !important; /* Un dorado más brillante al pasar el mouse */
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+/* 6. Nombre del usuario al lado del botón Salir */
+.text-white.small {
+  color: rgba(255, 255, 255, 0.8) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  padding-right: 12px;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* 7. Botón de Perfil de Usuario */
+.btn-perfil {
+  border: 2px solid #D4AF37 !important;
+  background: transparent !important;
+  color: #D4AF37 !important;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-perfil:hover {
+  background: rgba(212, 175, 55, 0.1) !important;
+  color: #f1c40f !important;
+  border-color: #f1c40f !important;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-perfil i {
+  transition: all 0.3s ease;
+}
+
+.btn-perfil:hover i {
+  transform: scale(1.1);
+}
+
+/* 8. Botón de Salir */
+.btn-salir {
+  border: 2px solid #dc3545 !important;
+  background: transparent !important;
+  color: #dc3545 !important;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-salir:hover {
+  background: rgba(220, 53, 69, 0.1) !important;
+  color: #ff6b7a !important;
+  border-color: #ff6b7a !important;
+  box-shadow: 0 0 20px rgba(220, 53, 69, 0.6);
+  transform: translateY(-2px);
+}

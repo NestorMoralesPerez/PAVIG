@@ -1,0 +1,246 @@
+/* VARIABLES Y FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&family=Manrope:wght@300;600&display=swap');
+
+.font-headline { font-family: 'Noto Serif', serif; }
+.bg-dark-custom { background-color: #131313; }
+.bg-black-soft { background-color: #0e0e0e; }
+.gold-text { color: #f9bc44; }
+.gold-gradient { background: linear-gradient(135deg, #c89116 0%, #f9bc44 100%); }
+
+/* NAVBAR Y NAVEGACIÓN ACTIVA */
+.glass-nav {
+  background: rgba(19, 19, 19, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(249, 188, 68, 0.1);
+  height: 80px;
+}
+
+.nav-link {
+  transition: all 0.3s ease;
+  position: relative;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+/* 🚩 CLASE PARA EL ILUMINADO DINÁMICO */
+.active-gold {
+  color: #f9bc44 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 12px rgba(249, 188, 68, 0.4);
+}
+
+.active-gold::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 15%;
+  width: 70%;
+  height: 2px;
+  background-color: #f9bc44;
+  box-shadow: 0 0 8px #f9bc44;
+}
+
+/* HERO */
+.hero-section {
+  height: 100vh; /* Altura completa de la pantalla */
+  position: relative;
+  margin-bottom: 2rem;
+  z-index: 1;
+  min-height: 600px; /* Altura mínima para evitar que sea demasiado pequeño en móviles */
+}
+
+/* Responsive para tablet */
+@media (min-width: 768px) {
+  .hero-section {
+    height: 90vh; /* Altura grande para tablet */
+    margin-bottom: 3rem;
+    min-height: 700px;
+  }
+}
+
+/* SOLUCIÓN RADICAL PARA DESKTOP/LAPTOP */
+@media (min-width: 992px) {
+  .hero-section {
+    height: 100vh !important; /* Altura completa de la pantalla en desktop */
+    margin-bottom: 4rem !important;
+    min-height: 800px !important;
+  }
+}
+
+/* Carrusel del Hero */
+.hero-section img {
+  filter: brightness(0.4);
+}
+
+.hero-section .carousel-control-prev,
+.hero-section .carousel-control-next {
+  width: 5%;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.hero-section .carousel-control-prev:hover,
+.hero-section .carousel-control-next:hover {
+  opacity: 1;
+}
+
+.hero-section .carousel-indicators button {
+  background-color: rgba(249, 188, 68, 0.5);
+  border: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin: 0 4px;
+  transition: all 0.3s ease;
+}
+
+.hero-section .carousel-indicators .active {
+  background-color: #f9bc44;
+  transform: scale(1.2);
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #131313 20%, rgba(19,19,19,0.3) 100%);
+}
+.relative-z { position: relative; z-index: 5; }
+
+/* SEPARADOR VISUAL */
+.hero-separator {
+  background: linear-gradient(180deg, #131313 0%, #1a1a1a 50%, #131313 100%);
+  border-top: 1px solid rgba(249, 188, 68, 0.1);
+  border-bottom: 1px solid rgba(249, 188, 68, 0.1);
+  padding: 2rem 0; /* Más padding en desktop */
+}
+
+.separator-line {
+  width: 120px; /* Más ancho en desktop */
+  height: 3px; /* Más grueso */
+  background: linear-gradient(90deg, transparent 0%, #f9bc44 50%, transparent 100%);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+/* Responsive para el separador */
+@media (max-width: 767px) {
+  .hero-separator {
+    display: none; /* Ocultar separador en móvil para mantener diseño compacto */
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-separator {
+    padding: 3rem 0 !important; /* Padding más moderado */
+    margin: 1rem 0 !important; /* Margin moderado */
+  }
+  
+  .separator-line {
+    width: 180px !important; /* Ancho más moderado */
+    height: 4px !important; /* Grosor moderado */
+  }
+}
+
+/* Responsive para la sección del video */
+@media (min-width: 768px) {
+  section.bg-dark-custom:first-of-type {
+    padding-top: 5rem !important;
+  }
+}
+
+@media (min-width: 992px) {
+  section.bg-dark-custom:first-of-type {
+    padding-top: 6rem !important; /* Padding más moderado */
+  }
+}
+
+/* BOTONES */
+.btn-gold {
+  background-color: #f9bc44;
+  color: #131313;
+  border: none;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border-radius: 0;
+  transition: 0.3s;
+}
+.btn-gold:hover { transform: translateY(-3px); background-color: #c89116; }
+
+.btn-outline-gold {
+  color: #f9bc44;
+  border: 2px solid #f9bc44;
+  background: transparent;
+  font-weight: 700;
+  border-radius: 0;
+  transition: 0.3s;
+}
+.btn-outline-gold:hover {
+  background-color: #f9bc44;
+  color: #131313;
+  transform: translateY(-3px);
+}
+
+/* IMÁGENES Y CARDS */
+.grayscale-img {
+  filter: grayscale(100%);
+  transition: 0.5s;
+}
+.grayscale-img:hover { filter: grayscale(0%); }
+
+.border-accent {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 150px;
+  height: 2px;
+  background-color: #f9bc44;
+}
+
+/* VIDEO */
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.editorial-shadow {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+  transition: box-shadow 0.3s ease;
+}
+
+.editorial-shadow:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Asegurar que el video se vea en todas las pantallas */
+@media (min-width: 768px) {
+  video {
+    min-height: 300px;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 992px) {
+  video {
+    min-height: 400px;
+  }
+}
+
+.gallery-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block !important;
+  background-color: #2a2a2a;
+  filter: grayscale(100%);
+  transition: transform 0.6s, filter 0.6s;
+}
+.gallery-img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* UTILIDADES */
+.tracking-widest { letter-spacing: 0.4em; }
+.cursor-pointer { cursor: pointer; }

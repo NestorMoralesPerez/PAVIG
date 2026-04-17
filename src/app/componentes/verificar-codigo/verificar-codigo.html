@@ -1,0 +1,74 @@
+<div class="verify-split">
+  <div class="verify-side d-none d-lg-flex">
+    <div class="verify-slogan">
+      <p class="gold-text text-uppercase ls-3 small mb-3">Activa tu legado</p>
+      <h1 class="slogan-text">Verifica tu cuenta<br><span>y entra al círculo PAVIG</span></h1>
+      <div class="slogan-line"></div>
+      <p class="slogan-sub">Recibe el código, confirma tu correo y accede a la experiencia premium.</p>
+    </div>
+    <div class="overlay-gradient"></div>
+  </div>
+
+  <div class="verify-form-side d-flex align-items-center justify-content-center">
+    <div class="verificar-card shadow-lg">
+      <div class="card-top text-center mb-4">
+        <div class="icon-circle">
+          <i class="fas fa-envelope-open-text"></i>
+        </div>
+        <h2>Verifica tu cuenta</h2>
+        <p class="subtitle">Código enviado a:</p>
+        <span class="email-display">{{ correo }}</span>
+      </div>
+
+      <div class="body">
+        <label for="codigo" class="form-label">Ingresa el código de 6 dígitos</label>
+        <input 
+          type="text" 
+          id="codigo"
+          name="codigo"
+          [(ngModel)]="codigoIngresado" 
+          placeholder="000000" 
+          maxlength="6"
+          (input)="limpiarError()"
+          class="codigo-input"
+          autocomplete="off"
+          pattern="\d*"
+          inputmode="numeric"
+        >
+
+        <div *ngIf="errorMensaje" class="error-alert">
+          {{ errorMensaje }}
+        </div>
+
+        <button 
+          type="button"
+          (click)="confirmar()" 
+          [disabled]="codigoIngresado.length < 6"
+          class="btn-confirmar w-100 mt-3">
+          Activar mi cuenta
+        </button>
+      </div>
+
+      <div class="footer text-center mt-4">
+        <p class="text-muted mb-2">¿No recibiste el código? <a (click)="reenviarCodigo()" class="link">Reenviar</a></p>
+        <a routerLink="/registro" class="back-link">Volver al registro</a>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" *ngIf="mostrarModalExito">
+      <div class="modal-window">
+        <h4 class="modal-title">Cuenta activada</h4>
+        <p class="modal-message">{{ mensajeExito }}</p>
+        <button type="button" class="btn btn-confirmar w-100 mt-3" (click)="aceptarModal()">Aceptar</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" *ngIf="mostrarModalError">
+      <div class="modal-window">
+        <h4 class="modal-title">Error</h4>
+        <p class="modal-message">{{ mensajeError }}</p>
+        <button type="button" class="btn btn-confirmar w-100 mt-3" (click)="aceptarModalError()">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>

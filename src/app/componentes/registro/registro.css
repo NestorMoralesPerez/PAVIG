@@ -1,0 +1,242 @@
+y/* ==========================================================================
+   CONTENEDOR PRINCIPAL (Igual al Login)
+   ========================================================================== */
+.register-container {
+    display: flex;
+    height: 100vh;
+    background-color: #000;
+    margin: 0;
+    overflow: hidden; /* Evita que se salga el contenido */
+}
+
+/* --- LADO IZQUIERDO (Imagen con Eslogan arriba) --- */
+.register-image {
+    flex: 1.2;
+    background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('/Registro.jpeg') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Texto arriba */
+    padding: 60px 80px;
+    position: relative; 
+}
+
+/* El efecto de desvanecimiento hacia el formulario negro */
+.register-image::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.text-content {
+    z-index: 2;
+    position: relative;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Estilo de los textos de la izquierda */
+.font-headline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    color: #fff;
+    font-size: 3.2rem;
+    line-height: 1.1;
+    text-shadow: 2px 2px 20px rgba(0,0,0,0.8);
+}
+
+.gold-line {
+    width: 80px;
+    height: 3px;
+    background-color: #d4af37;
+    margin: 20px 0;
+}
+
+/* ==========================================================================
+   LADO DERECHO (Formulario Registro)
+   ========================================================================== */
+.register-form-side {
+    flex: 0.8;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 40px;
+    z-index: 2;
+}
+
+/* La tarjeta con brillo sutil del login */
+.form-wrapper {
+    width: 100%;
+    max-width: 420px;
+    background-color: #0a0a0a;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Logo PAVIG idéntico al Login */
+.brand-title {
+    font-family: 'Alfa Slab One', serif;
+    color: #b8962d; 
+    font-size: 2.8rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.8), 4px 4px 10px rgba(0,0,0,0.5);
+}
+
+.font-serif {
+    font-family: 'Oswald', sans-serif;
+    color: #e0e0e0;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Estilos del eslogan (igual al login) */
+.login-slogan {
+    z-index: 2;
+    position: relative;
+}
+
+.slogan-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    color: #fff;
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 20px rgba(0,0,0,0.8);
+}
+
+.slogan-line {
+    width: 80px;
+    height: 3px;
+    background-color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.slogan-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #d4af37;
+    letter-spacing: 4px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+/* Estilo de Inputs (igual al login) */
+.form-floating > label {
+    color: rgba(255, 255, 255, 0.6) !important;
+    transition: all 0.3s ease;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: #d4af37 !important; /* Dorado al flotar */
+    opacity: 1 !important;
+}
+
+.form-control {
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #333 !important;
+    color: #ffffff !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+}
+
+.form-control:focus {
+    border-bottom: 1px solid #d4af37 !important;
+    box-shadow: none !important;
+}
+
+/* Botón Dorado Metálico */
+.btn-gold-action {
+    background: linear-gradient(45deg, #af8910 0%, #ddbf5e 50%, #af8910 100%) !important;
+    color: #000 !important;
+    border: none !important;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 12px;
+    transition: all 0.4s ease;
+}
+
+.btn-gold-action:hover:not(:disabled) {
+    background: linear-gradient(45deg, #ddbf5e 0%, #af8910 50%, #ddbf5e 100%) !important;
+    color: #fff !important;
+    transform: translateY(-2px);
+}
+
+/* Botón de Login (igual al del componente login) */
+.btn-pavig-enter {
+    background: linear-gradient(45deg, #af8910 0%, #ddbf5e 50%, #af8910 100%) !important;
+    color: #000 !important;
+    border: none !important;
+    letter-spacing: 3px;
+    font-weight: 800;
+    text-transform: uppercase;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(175, 137, 16, 0.2);
+    margin-top: 10px;
+}
+
+.btn-pavig-enter:hover {
+    background: linear-gradient(45deg, #ddbf5e 0%, #af8910 50%, #ddbf5e 100%) !important;
+    color: #fff !important; /* Texto blanco puro al hover */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(175, 137, 16, 0.4);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+}
+
+.modal-window {
+    background: #111;
+    border: 1px solid #d4af37;
+    border-radius: 18px;
+    padding: 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.55);
+}
+
+.modal-title {
+    color: #f9f2d9;
+    margin-bottom: 14px;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+}
+
+.modal-message {
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Spinner para estado de carga */
+.spinner-border {
+    border-color: #d4af37;
+    border-right-color: transparent;
+}

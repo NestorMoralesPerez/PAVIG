@@ -1,0 +1,55 @@
+<div class="pavig-login-split">
+
+  <div class="login-image-side d-none d-lg-flex">
+    <div class="login-slogan">
+      <h3 class="slogan-text">"SABIDURÍA <br> QUE SE DEJA <br> CRECER"</h3>
+      <div class="slogan-line"></div>
+      <p class="slogan-sub">ARTE DEL CUIDADO MASCULINO</p>
+    </div>
+  </div>
+
+  <div class="login-form-side">
+    <div class="content-wrapper">
+      
+      <header class="login-header text-center mb-4">
+        <h2 class="pavig-logo">PAVIG</h2>
+        <p class="welcome-text">Bienvenido de nuevo</p>
+      </header>
+
+      <div class="card pavig-premium-card shadow-lg">
+        <div class="card-body p-4">
+          
+          <div class="text-center mb-4">
+            <p class="action-text text-uppercase">Inicio de Sesión</p>
+            <hr class="border-secondary opacity-25">
+          </div>
+
+          <form (ngSubmit)="iniciarSesion()">
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control" id="correo" name="correo" placeholder="CORREO" [(ngModel)]="loginData.correo" required>
+              <label for="correo">CORREO</label>
+            </div>
+            <div class="form-floating mb-4">
+              <input type="password" class="form-control" id="password" name="contrasena" placeholder="CLAVE" [(ngModel)]="loginData.contrasena" required>
+              <label for="password">CLAVE DE SEGURIDAD</label>
+            </div>
+            <button type="submit" class="btn btn-pavig-enter w-100 py-3 mb-4">INICIAR</button>
+          </form>
+
+<button type="button" (click)="loginConGoogle()" class="btn btn-pavig-google w-100 mb-4">
+    <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" alt="Google" width="18">
+    <span class="ms-3">INICIAR CON GOOGLE</span>
+</button>
+
+          <div class="text-center mb-2">
+            <small class="text-muted">¿Olvidaste tu contraseña? <a routerLink="/recuperar-contrasena" class="apply-link">Recupérala aquí</a></small>
+          </div>
+          <div class="text-center">
+            <small class="text-muted">¿ERES NUEVO? <a routerLink="/registro" class="apply-link">REGISTRARSE</a></small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

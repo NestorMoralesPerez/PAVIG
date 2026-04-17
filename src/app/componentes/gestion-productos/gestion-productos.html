@@ -1,0 +1,181 @@
+<div class="container mt-5 pt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-white font-headline">Panel de <span class="gold-text">Productos</span></h2>
+    <button class="btn btn-gold px-4 shadow-sm" (click)="abrirModalNuevo()">
+      <i class="bi bi-plus-circle me-2"></i> Nuevo Producto
+    </button>
+  </div>
+
+  <div class="table-responsive glass-card p-4 border-gold-subtle">
+    <table class="table table-dark table-hover align-middle mb-0">
+      <thead>
+        <tr class="gold-text border-bottom border-secondary">
+          <th class="py-3">Imagen</th>
+          <th class="py-3">Nombre</th>
+          <th class="py-3">Categoría</th> 
+          <th class="py-3">Precio</th>
+          <th class="py-3">Stock Actual</th>
+          <th class="py-3 text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let producto of listaProductos" class="border-bottom border-dark">
+          <td>
+            <img [src]="producto.imagenUrl || 'https://via.placeholder.com/50'" 
+                 class="rounded shadow-sm border border-secondary"
+                 style="width: 55px; height: 55px; object-fit: cover;">
+          </td>
+          <td class="fw-bold text-white">{{ producto.nombre }}</td>
+          <td class="text-secondary small text-uppercase ls-1">
+            {{ producto.categoria?.nombre || 'Sin categoría' }}
+          </td>
+          <td class="gold-text fw-bold">{{ producto.precio | currency:'MXN' }}</td>
+          <td>
+            <span class="badge rounded-pill" 
+                  [ngClass]="producto.stock <= 5 ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success'">
+              {{ producto.stock }} unidades
+            </span>
+          </td>
+          <td class="text-center">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-sm btn-outline-success d-flex align-items-center" (click)="sumarStock(producto)">
+                <i class="bi bi-plus-lg me-1"></i> Stock
+              </button>
+              <button class="btn btn-sm btn-outline-warning d-flex align-items-center" (click)="editarProducto(producto)">
+                <i class="bi bi-pencil me-1"></i> Editar
+              </button>
+              <button class="btn btn-sm btn-outline-danger d-flex align-items-center" (click)="abrirConfirmarEliminar(producto)">
+                <i class="bi bi-trash me-1"></i> Eliminar
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade show d-block" *ngIf="mostrarModal" tabindex="-1" style="background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-card border-gold shadow-lg">
+      
+      <div class="modal-header border-0">
+        <h5 class="modal-title gold-text font-headline fs-4">Gestión Producto GREECO</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()"></button>
+      </div>
+      
+      <div class="modal-body px-4 pb-4">
+        <form #productoForm="ngForm">
+          
+          <div class="image-upload-zone mb-4 text-center p-4 border-dashed rounded cursor-pointer" 
+               (click)="fileInput.click()" 
+               [style.border-color]="imagePreview ? '#d4af37' : '#444'">
+            <input type="file" #fileInput (change)="onFileSelected($event)" hidden accept="image/*">
+            <div *ngIf="!imagePreview" class="py-3">
+              <i class="bi bi-image-fill display-5 text-secondary mb-2"></i>
+              <p class="small text-secondary mb-0">Selecciona la imagen del producto</p>
+            </div>
+            <img *ngIf="imagePreview" [src]="imagePreview" class="img-fluid rounded shadow" style="max-height: 150px;">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small gold-text fw-bold text-uppercase">Nombre</label>
+            <input type="text" class="form-control bg-dark-input text-white border-0" 
+                   name="nombre" [(ngModel)]="nuevoProducto.nombre" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small gold-text fw-bold text-uppercase">Categoría</label>
+            <select class="form-select bg-dark-input text-white border-0" 
+                    name="idCategoria" [(ngModel)]="nuevoProducto.idCategoria"
+                    (change)="verificarNuevaCategoria($event)" required>
+              <option [ngValue]="undefined" disabled>Seleccionar...</option>
+              <option *ngFor="let cat of listaCategorias" [ngValue]="cat.idCategoria || cat.id_categoria">
+                {{ cat.nombre }}
+              </option>
+              <option [ngValue]="'NUEVA'" class="gold-text fw-bold">+ NUEVA CATEGORÍA</option>
+            </select>
+            <input *ngIf="mostrarInputNuevaCategoria" type="text" class="form-control bg-dark-input text-white border-gold-thin mt-2" 
+                   name="nombreNuevaCategoria" [(ngModel)]="nombreNuevaCategoria" placeholder="Nombre de categoría...">
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label small gold-text fw-bold text-uppercase">Precio</label>
+              <div class="input-group">
+                <span class="input-group-text bg-dark-input border-0 text-white gold-text">$</span>
+                <input type="number" class="form-control bg-dark-input text-white border-0" 
+                       name="precio" [(ngModel)]="nuevoProducto.precio" required>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label small gold-text fw-bold text-uppercase">Stock</label>
+              <input type="number" class="form-control bg-dark-input text-white border-0" 
+                     name="stock" [(ngModel)]="nuevoProducto.stock" required>
+            </div>
+          </div>
+
+          <div class="mb-0">
+            <label class="form-label small gold-text fw-bold text-uppercase">Descripción</label>
+            <textarea class="form-control bg-dark-input text-white border-0" 
+                      name="descripcion" [(ngModel)]="nuevoProducto.descripcion" rows="2"></textarea>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer border-0 px-4 pb-4">
+        <button type="button" class="btn btn-outline-light btn-sm" (click)="cerrarModal()">Cancelar</button>
+        <button type="button" class="btn btn-gold px-4 fw-bold" 
+                (click)="guardarProducto()" [disabled]="!productoForm.valid">
+          PUBLICAR PRODUCTO
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade show d-block" *ngIf="mostrarSuccessModal" tabindex="-1" style="background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-card border-gold shadow-lg">
+      <div class="modal-header border-0">
+        <h5 class="modal-title gold-text font-headline fs-4">¡Producto guardado!</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeSuccessModal()"></button>
+      </div>
+      <div class="modal-body px-4 pb-4 text-white">
+        <p class="mb-3">{{ successMessage }}</p>
+        <div class="d-flex align-items-center gap-3 p-3 rounded" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2);">
+          <i class="bi bi-check-circle-fill fs-1 text-success"></i>
+          <div>
+            <p class="mb-1 text-white fw-bold">Tu producto se añadió correctamente.</p>
+            <small class="text-secondary">Ya puedes continuar con otros productos o cerrar esta ventana.</small>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0 px-4 pb-4">
+        <button type="button" class="btn btn-gold px-4 fw-bold" (click)="closeSuccessModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade show d-block" *ngIf="mostrarConfirmDelete" tabindex="-1" style="background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-card border-gold shadow-lg">
+      <div class="modal-header border-0">
+        <h5 class="modal-title gold-text font-headline fs-4">Confirmar eliminación</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cancelarEliminar()"></button>
+      </div>
+      <div class="modal-body px-4 pb-4 text-white">
+        <p class="mb-3">¿Estás seguro de que deseas eliminar el producto <strong>{{ productoAEliminar?.nombre }}</strong>?</p>
+        <p class="small text-secondary">Esta acción eliminará el producto de la lista y actualizará la tabla automáticamente.</p>
+        <div *ngIf="deleteError" class="alert alert-danger mt-3">{{ deleteError }}</div>
+      </div>
+      <div class="modal-footer border-0 px-4 pb-4">
+        <button type="button" class="btn btn-outline-light btn-sm" (click)="cancelarEliminar()">Cancelar</button>
+        <button type="button" class="btn btn-danger btn-sm" (click)="confirmarEliminar()">
+          <i class="bi bi-trash me-1"></i> Eliminar producto
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

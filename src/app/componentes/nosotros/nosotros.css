@@ -1,0 +1,106 @@
+/* Fondo y tipografía */
+.bg-black { background-color: #0a0a0a !important; }
+.font-headline { font-family: 'Playfair Display', serif; }
+
+/* Hero section */
+.hero-nosotros {
+    min-height: 50vh;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.8), #0a0a0a),
+                url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000');
+    background-size: cover;
+    background-position: center;
+}
+
+.gold-italic { font-style: italic; color: #d4af37; }
+.gold-text { color: #d4af37 !important; }
+.ls-3 { letter-spacing: 3px; }
+
+/* Glassmorphism cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Team cards */
+.team-card {
+    transition: all 0.4s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+}
+
+.avatar-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+}
+
+.text-gold { color: #d4af37; }
+
+/* Botones */
+.btn-gold-action {
+    background-color: #d4af37 !important;
+    color: #000 !important;
+    border: none;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-gold-action:hover {
+    background-color: #f1c40f !important;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-gold-outline {
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 0;
+    transition: all 0.3s ease;
+}
+
+.btn-gold-outline:hover {
+    background-color: #d4af37;
+    color: #000;
+}
+
+.btn-switch {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    padding: 0.85rem 1.5rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.btn-switch:hover,
+.btn-switch.active {
+    background: rgba(212, 175, 55, 0.12);
+    border-color: #d4af37;
+    color: #f8f0d5;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
+}
+
+.btn-switch.active {
+    background: #d4af37;
+    color: #0a0a0a;
+}

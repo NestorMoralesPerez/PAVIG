@@ -1,0 +1,132 @@
+<div class="nosotros-wrapper bg-black min-vh-100">
+
+  <header class="hero-nosotros d-flex align-items-center justify-content-center text-center">
+    <div class="hero-content px-3">
+      <p class="gold-text text-uppercase ls-3 small mb-2">Conoce Nuestro Equipo</p>
+      <h1 class="display-2 fw-bold text-white font-headline" *ngIf="empresaActiva === 'nj'">NJ <span class="gold-italic">System</span></h1>
+      <h1 class="display-2 fw-bold text-white font-headline" *ngIf="empresaActiva === 'pavig'">PAVIG</h1>
+      <p class="lead text-secondary mx-auto mt-4 fw-light" style="max-width: 650px;" *ngIf="empresaActiva === 'nj'">
+        Innovación tecnológica con pasión. Desarrollamos soluciones que transforman ideas en realidad.
+      </p>
+      <p class="lead text-secondary mx-auto mt-4 fw-light" style="max-width: 650px;" *ngIf="empresaActiva === 'pavig'">
+        Cuidado personal y estética masculina. Ofrecemos productos especializados para el mantenimiento y cuidado de la barba.
+      </p>
+    </div>
+  </header>
+
+  <div class="container py-5">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8">
+        <div class="d-flex justify-content-center gap-3 flex-wrap mb-4">
+          <button type="button"
+                  class="btn btn-switch"
+                  [class.active]="empresaActiva === 'pavig'"
+                  (click)="seleccionarEmpresa('pavig')">
+            PAVIG
+          </button>
+          <button type="button"
+                  class="btn btn-switch"
+                  [class.active]="empresaActiva === 'nj'"
+                  (click)="seleccionarEmpresa('nj')">
+            NJ System
+          </button>
+        </div>
+
+        <div class="glass-card p-5 text-center">
+          <h2 class="text-white mb-4">
+            {{ empresaActiva === 'nj' ? 'Sobre NJ System' : 'Sobre PAVIG' }}
+          </h2>
+          <p class="lead text-secondary" *ngIf="empresaActiva === 'nj'">
+            NJ System es una empresa dedicada al desarrollo de soluciones tecnológicas innovadoras,
+            especializada en aplicaciones web y sistemas de gestión para diversos sectores.
+            Nuestro compromiso es ofrecer productos de alta calidad con un enfoque en la experiencia del usuario
+            y la eficiencia operativa.
+          </p>
+          <p class="lead text-secondary" *ngIf="empresaActiva === 'pavig'">
+            PAVIG es una marca enfocada en el cuidado personal y la estética masculina.
+            Ofrecemos productos especializados para el mantenimiento y cuidado de la barba y el vello facial.
+            Nuestro equipo trabaja con pasión para crear experiencias únicas y resultados impecables.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5" *ngIf="empresaActiva === 'nj'">
+      <div class="col-md-6">
+        <div class="team-card glass-card h-100 p-4 text-center">
+          <div class="avatar-placeholder mb-3">
+            <i class="bi bi-person-circle text-gold" style="font-size: 4rem;"></i>
+          </div>
+          <h3 class="text-white mb-2">Jahir Azael Barreiro Perez</h3>
+          <p class="text-secondary mb-3">Técnico Desarrollador</p>
+          <a href="mailto:jahir.azael.barreiro@gmail.com" class="btn btn-gold-outline btn-sm">
+            <i class="bi bi-envelope me-2"></i>Contacto
+          </a>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="team-card glass-card h-100 p-4 text-center">
+          <div class="avatar-placeholder mb-3">
+            <i class="bi bi-person-circle text-gold" style="font-size: 4rem;"></i>
+          </div>
+          <h3 class="text-white mb-2">Nestor Paul Morales Perez</h3>
+          <p class="text-secondary mb-3">Técnico Desarrollador</p>
+          <a href="mailto:nestor.paul.morales@gmail.com" class="btn btn-gold-outline btn-sm">
+            <i class="bi bi-envelope me-2"></i>Contacto
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5" *ngIf="empresaActiva === 'pavig'">
+      <div class="col-md-6 col-lg-3" *ngFor="let miembro of nombresPavig">
+        <div class="team-card glass-card h-100 p-4 text-center">
+          <div class="avatar-placeholder mb-3">
+            <i class="bi bi-person-circle text-gold" style="font-size: 4rem;"></i>
+          </div>
+          <h3 class="text-white mb-2">{{ miembro.nombre }}</h3>
+          <p class="text-secondary mb-3">{{ miembro.puesto }}</p>
+          <a href="mailto:contacto@pavig.com" class="btn btn-gold-outline btn-sm">
+            <i class="bi bi-envelope me-2"></i>Contacto
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="glass-card p-4 text-center">
+          <h3 class="text-white mb-4">Currículum Vitae</h3>
+          <p class="text-secondary mb-4">Descarga nuestros CV para conocer más sobre nuestra experiencia profesional</p>
+
+          <div class="d-flex flex-column gap-3">
+            <a *ngIf="empresaActiva === 'nj'" href="/Jahir_Barreiro_Pérez_CV.pdf" download="CV-Jahir-Barreiro.pdf" class="btn btn-gold-action px-4 py-3">
+              <i class="bi bi-file-earmark-pdf me-2"></i>CV de Jahir Azael Barreiro Perez
+            </a>
+
+            <a *ngIf="empresaActiva === 'nj'" href="/Nestor_Morales_Pérez_CV.pdf" download="CV-Nestor-Morales.pdf" class="btn btn-gold-action px-4 py-3">
+              <i class="bi bi-file-earmark-pdf me-2"></i>CV de Nestor Paul Morales Perez
+            </a>
+
+            <a *ngIf="empresaActiva === 'pavig'" href="/CV_JOSE_ALFREDO.pdf" download="CV-Jose-Alfredo.pdf" class="btn btn-gold-action px-4 py-3">
+              <i class="bi bi-file-earmark-pdf me-2"></i>CV de José Alfredo Rodríguez Hernández
+            </a>
+
+            <a *ngIf="empresaActiva === 'pavig'" href="/CV_Paola_Lisset_Sanchez_Mares.pdf" download="CV-Paola-Lisset.pdf" class="btn btn-gold-action px-4 py-3">
+              <i class="bi bi-file-earmark-pdf me-2"></i>CV de Paola Lisset Sánchez Mares
+            </a>
+
+            <a *ngIf="empresaActiva === 'pavig'" href="/CV-IVAN_20260411_174300_0000.pdf" download="CV-Jonathan-Ivan.pdf" class="btn btn-gold-action px-4 py-3">
+              <i class="bi bi-file-earmark-pdf me-2"></i>CV de Jonathan Iván Ramírez Andrés
+            </a>
+
+            <a *ngIf="empresaActiva === 'pavig'" href="/CV_ Valeria_Mayanin.pdf" download="CV-Valeria-Mayanin.pdf" class="btn btn-gold-action px-4 py-3">
+              <i class="bi bi-file-earmark-pdf me-2"></i>CV de Valeria Mayanin Palmeros Luna
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

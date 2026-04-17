@@ -1,0 +1,83 @@
+<div class="container mt-4">
+  <h2>Reportes de Ventas</h2>
+
+  <div class="row">
+    <div class="col-md-6">
+      <h3>Ventas por Día/Mes</h3>
+      <div class="form-group">
+        <label>Fecha Inicio:</label>
+        <input type="date" class="form-control" [(ngModel)]="fechaInicio">
+      </div>
+      <div class="form-group">
+        <label>Fecha Fin:</label>
+        <input type="date" class="form-control" [(ngModel)]="fechaFin">
+      </div>
+      <div class="form-group">
+        <label>Tipo:</label>
+        <select class="form-control" [(ngModel)]="tipo">
+          <option value="dia">Día</option>
+          <option value="mes">Mes</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" (click)="cargarVentas()">Cargar Ventas</button>
+      <button class="btn btn-secondary ml-2" (click)="exportarPDF('ventas')">Exportar PDF</button>
+      <table class="table table-striped mt-3" *ngIf="ventas.length > 0">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let venta of ventas">
+            <td>{{ venta[0] }}</td>
+            <td>{{ venta[1] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col-md-6">
+      <h3>Productos Más Vendidos</h3>
+      <button class="btn btn-primary" (click)="cargarProductosMasVendidos()">Cargar Productos</button>
+      <button class="btn btn-secondary ml-2" (click)="exportarPDF('productos')">Exportar PDF</button>
+      <table class="table table-striped mt-3" *ngIf="productos.length > 0">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad Vendida</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let prod of productos">
+            <td>{{ prod[0] }}</td>
+            <td>{{ prod[1] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-md-12">
+      <h3>Ganancias</h3>
+      <div class="form-row align-items-end">
+        <div class="form-group col-md-3">
+          <label>Fecha Inicio:</label>
+          <input type="date" class="form-control" [(ngModel)]="fechaInicio">
+        </div>
+        <div class="form-group col-md-3">
+          <label>Fecha Fin:</label>
+          <input type="date" class="form-control" [(ngModel)]="fechaFin">
+        </div>
+        <div class="form-group col-md-3">
+          <button class="btn btn-primary" (click)="cargarGanancias()">Cargar Ganancias</button>
+          <button class="btn btn-secondary ml-2" (click)="exportarPDF('ganancias')">Exportar PDF</button>
+        </div>
+      </div>
+      <div class="alert alert-info mt-3" *ngIf="gananciasTotal !== null">
+        Total de ganancias: {{ gananciasTotal | currency:'USD':'symbol':'1.2-2' }}
+      </div>
+    </div>
+  </div>
+</div>
